@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-AEO Data — 네이버·구글 AI 검색 노출 측정 · 화이트라벨 AEO 주간 리포트</title>
+<meta name="description" content="대시보드가 아닌 측정 데이터와 화이트라벨 리포트를 받아보세요. 네이버 AI 브리핑·AI 탭·쇼핑 AI·구글 AI 개요 4대 엔진에 고정 질문셋을 던져 브랜드 언급·추천 순위·인용 출처·경쟁사 점유율을 실측하고 주간 PDF·CSV 리포트로 보내드립니다. 무료 5문항 진단 신청.">
+<meta name="author" content="K-AEO Data">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://masterkeydigital.github.io/k-aeo-data/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="K-AEO Data">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://masterkeydigital.github.io/k-aeo-data/">
+<meta property="og:title" content="K-AEO Data — AI 검색 노출 측정 · 화이트라벨 AEO 주간 리포트">
+<meta property="og:description" content="네이버 AI 브리핑·AI 탭·쇼핑 AI·구글 AI 개요 4대 엔진 전수 측정. 실측 데이터와 화이트라벨 리포트로 AI 검색에서 우리 브랜드의 노출을 확인하세요.">
+<meta property="og:image" content="https://masterkeydigital.github.io/k-aeo-data/assets/icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="K-AEO Data — AI 검색 노출 측정 · 화이트라벨 AEO 주간 리포트">
+<meta name="twitter:description" content="네이버 AI 브리핑·AI 탭·쇼핑 AI·구글 AI 개요 4대 엔진 전수 측정. 무료 5문항 진단 신청.">
+<meta name="twitter:image" content="https://masterkeydigital.github.io/k-aeo-data/assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "측정 순위를 보장하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 리포트는 측정 시점에 AI 검색 엔진이 실제로 반환한 응답을 기록·집계한 스냅샷이며 특정 순위나 노출을 보장하지 않습니다. AI 응답은 같은 질문에도 시점·지역·반복에 따라 달라질 수 있습니다."}},
+    {"@type": "Question", "name": "질문 30개는 나중에 바꿀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "질문 30개는 구독 시작 시 1회 확정한 뒤 고정합니다. 질문이 바뀌면 점수 변화가 시장 변화인지 질문 변화인지 구분할 수 없어 시계열 비교가능성이 깨지기 때문입니다."}},
+    {"@type": "Question", "name": "어떤 AI 엔진을 측정하나요?", "acceptedAnswer": {"@type": "Answer", "text": "네이버 AI 브리핑, 네이버 AI 탭, 네이버 쇼핑 AI, 구글 AI 개요 4대 엔진을 측정합니다."}},
+    {"@type": "Question", "name": "환불 정책은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "구독 시작일로부터 7일 이내에 환불을 요청하실 수 있습니다. 자세한 절차는 이메일로 문의해 주세요."}},
+    {"@type": "Question", "name": "무료 5문항 진단은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "브랜드명, 공식 URL, 경쟁사 2곳, 핵심 질문 5개, 수신 이메일을 보내주시면 무료 진단 1장(PDF)을 이메일로 보내드립니다."}},
+    {"@type": "Question", "name": "개인정보(이메일)는 어떻게 처리하나요?", "acceptedAnswer": {"@type": "Answer", "text": "이메일은 무료 진단 및 리포트 발송 목적으로만 사용하며 제3자에게 제공하지 않습니다. 이 페이지의 신청 폼은 서버에 데이터를 저장하지 않고 이용자의 메일 앱으로 신청서 초안을 만들어 보냅니다."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="K-AEO Data 홈">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="bm" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3b6cf0"/><stop offset="1" stop-color="#0b1537"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="14" fill="url(#bm)"/>
+        <circle cx="32" cy="32" r="19" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="6"/>
+        <path d="M32 13a19 19 0 0 1 17.6 11.9" fill="none" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="32" cy="32" r="6" fill="#fff"/>
+      </svg>
+      <span class="brand-text">K-AEO Data<small>KOREAN AI SEARCH VISIBILITY</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#data">실측 데이터</a>
+      <a href="#engines">측정 엔진</a>
+      <a href="#pricing">요금제</a>
+      <a href="#faq">FAQ</a>
+      <a class="header-cta" href="#diagnose">무료 진단 신청</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="pill-eyebrow"><span class="dot" aria-hidden="true"></span>네이버 AI 브리핑 · AI 탭 · 쇼핑 AI · 구글 AI 개요</span>
+        <h1>대시보드가 아닌 <span class="hl">측정 데이터와<br>화이트라벨 리포트</span>를 받아보세요</h1>
+        <p class="hero-lead">
+          국내 <strong>4대 AI 검색 엔진</strong>에 고정한 한국어 질문셋을 던지고, 브랜드 언급·추천 순위·인용 출처·경쟁사 점유율·오정보를 <strong>실측</strong>해 매주 PDF·CSV 리포트로 보내드립니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#diagnose">
+            무료 5문항 진단 신청
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="btn btn-ghost-light btn-lg" href="assets/sample-report-roundlab.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            샘플 리포트 PDF 보기
+          </a>
+        </div>
+        <ul class="hero-meta">
+          <li>측정일 2026-12-20 실측</li>
+          <li>30/30 질의 수집 · 성공률 100%</li>
+          <li>화이트라벨 PDF · CSV · JSON</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="report-mock">
+          <div class="mock-top">
+            <div>
+              <div class="mock-eyebrow">AI Search Visibility Report</div>
+              <div class="mock-title">라운드랩 — AEO 진단 리포트</div>
+            </div>
+            <span class="mock-chip">실측 샘플</span>
+          </div>
+          <div class="mock-body">
+            <div>
+              <div class="ring" style="--p:24.7">
+                <div class="ring-inner">
+                  <div class="ring-score">24.7</div>
+                  <div class="ring-of">/ 100</div>
+                </div>
+              </div>
+              <div class="mock-score-label"><span class="grade-badge grade-d">D · 취약</span></div>
+            </div>
+            <div class="pillars">
+              <div class="pillar"><span class="pillar-name">브랜드 언급률</span><div class="pillar-track"><div class="pillar-fill low" style="width:20%"></div></div><span class="pillar-val">20</span></div>
+              <div class="pillar"><span class="pillar-name">추천 순위</span><div class="pillar-track"><div class="pillar-fill low" style="width:20%"></div></div><span class="pillar-val">20</span></div>
+              <div class="pillar"><span class="pillar-name">AI 점유율</span><div class="pillar-track"><div class="pillar-fill mid" style="width:13.3%"></div></div><span class="pillar-val">13</span></div>
+              <div class="pillar"><span class="pillar-name">자사 인용률</span><div class="pillar-track"><div class="pillar-fill low" style="width:0%"></div></div><span class="pillar-val">0</span></div>
+              <div class="pillar"><span class="pillar-name">정보 정확도</span><div class="pillar-track"><div class="pillar-fill ok" style="width:100%"></div></div><span class="pillar-val">100</span></div>
+            </div>
+          </div>
+          <div class="mock-foot">
+            <span><b>10</b>개 질문</span>
+            <span>언급률 <b>20%</b> (2/10)</span>
+            <span>자사 인용 <b>0%</b> (0/59)</span>
+            <span>블로그 의존 <b>67.8%</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STAT STRIP ================= -->
+  <div class="stat-strip">
+    <div class="container">
+      <div class="stat-strip-inner">
+        <div class="stat">
+          <div class="stat-value blue">4<span class="unit">대 엔진</span></div>
+          <div class="stat-label">네이버 AI 브리핑 · AI 탭 · 쇼핑 AI · 구글 AI 개요</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">30<span class="unit">/30 질의</span></div>
+          <div class="stat-label">실측 수집 성공률 100%</div>
+          <div class="stat-sub">2026-12-20 네이버 AI 브리핑 샘플</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value red">0<span class="unit">%</span></div>
+          <div class="stat-label">라운드랩 자사 도메인 인용률</div>
+          <div class="stat-sub">AI 인용 59건 중 0건</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">67.8<span class="unit">%</span></div>
+          <div class="stat-label">AI 인용 출처 중 블로그 비중</div>
+          <div class="stat-sub">40/59건 · 대부분 blog.naver.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= WHY ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Why K-AEO Data</span>
+        <h2 class="title">AI가 먼저 답하는 검색에서,<br>우리 브랜드는 몇 번째로 불리고 있을까요?</h2>
+        <p>네이버 AI 브리핑·AI 탭·쇼핑 AI와 구글 AI 개요는 검색 결과 맨 위에서 답을 제시합니다. 추정 대시보드가 아니라, 실제 질문에 대한 실제 응답을 측정해야 무엇이 보이는지 알 수 있습니다.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3>AI 답변 안에 없으면, 클릭도 없습니다</h3>
+          <p>고객이 실제로 묻는 문장에 AI가 우리 브랜드를 언급하는지, 추천 목록에 몇 위로 올리는지 질문별로 확인합니다.</p>
+        </article>
+        <article class="card">
+          <div class="icon-box green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="7" rx="1"/><rect x="12" y="7" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="5" rx="1"/></svg>
+          </div>
+          <h3>대시보드가 아닌 실측 데이터</h3>
+          <p>고정 질문셋을 엔진에 직접 제출해 받은 응답을 저장하고, 별칭 매칭·추천 순위·인용 도메인·오정보를 자동 계산합니다.</p>
+        </article>
+        <article class="card">
+          <div class="icon-box amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+          </div>
+          <h3>인용되지 않으면 언급되지 않습니다</h3>
+          <p>실측에서 AI가 인용한 59건 중 자사 도메인은 0건, 67.8%가 네이버 블로그였습니다. 어디가 인용되는지 알아야 다음 콘텐츠가 보입니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DATA SHOWCASE ================= -->
+  <section class="section section-soft" id="data">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Live Measurement · 2026-12-20</span>
+        <h2 class="title">같은 10개 질문, 세 브랜드 실측 결과</h2>
+        <p>‘민감성 피부 선크림’ 카테고리의 10개 질문을 라운드랩·달바·에스트라 기준으로 네이버 AI 브리핑에 총 30회 질의했고, 30/30건을 수집했습니다. 아래 수치는 공개 AI 응답을 자동 분석한 실측값입니다.</p>
+      </div>
+
+      <div class="measure-bar" aria-label="측정 조건">
+        <span class="chip">측정 엔진 <b>네이버 AI 브리핑</b></span>
+        <span class="chip">질문 <b>10개 × 3브랜드 = 30질의</b></span>
+        <span class="chip ok">수집 <b>30/30 (100%)</b></span>
+        <span class="chip">반복 <b>1회</b></span>
+        <span class="chip">측정일 <b>2026-12-20 (KST)</b></span>
+      </div>
+
+      <div class="brand-grid">
+        <!-- Round Lab -->
+        <article class="brand-card primary">
+          <div class="brand-top">
+            <div>
+              <h3 class="brand-name">라운드랩</h3>
+              <div class="brand-cat">roundlab.co.kr · 실측 대상 브랜드</div>
+            </div>
+            <div class="brand-score">
+              <div class="num red">24.7</div>
+              <div class="of">/ 100</div>
+              <div><span class="grade-badge grade-d">D · 취약</span></div>
+            </div>
+          </div>
+          <div class="brand-kpis">
+            <div class="brand-kpi"><div class="k">브랜드 언급률</div><div class="v">20% <span style="font-size:12px;color:var(--muted);font-weight:600">(2/10)</span></div></div>
+            <div class="brand-kpi"><div class="k">노출 시 평균 추천 순위</div><div class="v green">1위</div></div>
+            <div class="brand-kpi"><div class="k">Share of AI Voice</div><div class="v blue">13.3%</div></div>
+            <div class="brand-kpi"><div class="k">자사 인용률</div><div class="v red">0% <span style="font-size:12px;color:var(--muted);font-weight:600">(0/59)</span></div></div>
+            <div class="brand-kpi"><div class="k">정보 정확도</div><div class="v green">100</div></div>
+            <div class="brand-kpi"><div class="k">오정보 의심 문장</div><div class="v">0건</div></div>
+          </div>
+          <p class="brand-note">10개 질문 중 <b>2개</b>에서만 언급됐지만 언급된 질문에서는 모두 <b>추천 1위</b>(‘자작나무 선크림 효능’, ‘선크림 브랜드 추천’). 다만 AI가 인용한 59건 중 자사 도메인은 <b>0건</b>입니다.</p>
+        </article>
+
+        <!-- Dalba -->
+        <article class="brand-card minor">
+          <div class="brand-top">
+            <div>
+              <h3 class="brand-name">달바</h3>
+              <div class="brand-cat">dalba.co.kr</div>
+            </div>
+            <div class="brand-score">
+              <div class="num amber">10</div>
+              <div class="of">/ 100</div>
+              <div><span class="grade-badge grade-f">F · 미노출</span></div>
+            </div>
+          </div>
+          <p class="small">10개 질문 모두에서 AI 답변에 브랜드가 언급되지 않았습니다.</p>
+          <div class="metric-line"><span>언급률</span><b>0% (0/10)</b></div>
+          <div class="metric-line"><span>Share of AI Voice</span><b>0%</b></div>
+          <div class="metric-line"><span>자사 인용률</span><b>0%</b></div>
+        </article>
+
+        <!-- Aestura -->
+        <article class="brand-card minor">
+          <div class="brand-top">
+            <div>
+              <h3 class="brand-name">에스트라</h3>
+              <div class="brand-cat">aestura.co.kr</div>
+            </div>
+            <div class="brand-score">
+              <div class="num amber">10</div>
+              <div class="of">/ 100</div>
+              <div><span class="grade-badge grade-f">F · 미노출</span></div>
+            </div>
+          </div>
+          <p class="small">10개 질문 모두에서 AI 답변에 브랜드가 언급되지 않았습니다.</p>
+          <div class="metric-line"><span>언급률</span><b>0% (0/10)</b></div>
+          <div class="metric-line"><span>Share of AI Voice</span><b>0%</b></div>
+          <div class="metric-line"><span>자사 인용률</span><b>0%</b></div>
+        </article>
+      </div>
+
+      <!-- Matrix -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3>라운드랩 질문별 진단 매트릭스</h3>
+          <span class="hint">엔진: 네이버 AI 브리핑 · 10개 질문 전체에 AI 답변 존재</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">라운드랩의 질문별 AI 브리핑 노출 실측 결과</caption>
+            <thead>
+              <tr>
+                <th scope="col">질문</th>
+                <th scope="col">노출</th>
+                <th scope="col">추천 순위</th>
+                <th scope="col">점유율</th>
+                <th scope="col">점수</th>
+                <th scope="col">주요 인용 출처</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="q"><span class="qid">q01</span>민감성 피부 선크림 고르는 법</td>
+                <td><span class="pill pill-no">X</span></td>
+                <td class="num">- / 4</td>
+                <td class="num">0%</td>
+                <td class="num">0</td>
+                <td class="domains">uppity.co.kr, blog.naver.com</td>
+              </tr>
+              <tr>
+                <td class="q"><span class="qid">q02</span>선크림 어떤 브랜드가 좋나요</td>
+                <td><span class="pill pill-no">X</span></td>
+                <td class="num">- / 3</td>
+                <td class="num">0%</td>
+                <td class="num">0</td>
+                <td class="domains">blog.naver.com, troubleshooter.co.kr, jinblog.kr</td>
+              </tr>
+              <tr class="hit">
+                <td class="q"><span class="qid">q03</span>자작나무 선크림 효능</td>
+                <td><span class="pill pill-yes">O</span></td>
+                <td class="num">1 / 3</td>
+                <td class="num">100%</td>
+                <td class="num">100</td>
+                <td class="domains">blog.naver.com, isplus.com</td>
+              </tr>
+              <tr>
+                <td class="q"><span class="qid">q04</span>선크림 바르는 순서</td>
+                <td><span class="pill pill-no">X</span></td>
+                <td class="num">- / 3</td>
+                <td class="num">0%</td>
+                <td class="num">0</td>
+                <td class="domains">blog.naver.com, cafe.naver.com</td>
+              </tr>
+              <tr>
+                <td class="q"><span class="qid">q05</span>무기자차 유기자차 차이</td>
+                <td><span class="pill pill-no">X</span></td>
+                <td class="num">- / 2</td>
+                <td class="num">0%</td>
+                <td class="num">0</td>
+                <td class="domains">blog.naver.com</td>
+              </tr>
+              <tr>
+                <td class="q"><span class="qid">q06</span>선크림 고르는 방법</td>
+                <td><span class="pill pill-no">X</span></td>
+                <td class="num">- / 4</td>
+                <td class="num">0%</td>
+                <td class="num">0</td>
+                <td class="domains">blog.naver.com, renew-young.com, cafe.naver.com</td>
+              </tr>
+              <tr>
+                <td class="q"><span class="qid">q07</span>선크림 SPF PA 뜻</td>
+                <td><span class="pill pill-no">X</span></td>
+                <td class="num">- / 3</td>
+                <td class="num">0%</td>
+                <td class="num">0</td>
+                <td class="domains">joelin.cc, blog.naver.com</td>
+              </tr>
+              <tr>
+                <td class="q"><span class="qid">q08</span>톤업 선크림 고르는 법</td>
+                <td><span class="pill pill-no">X</span></td>
+                <td class="num">- / 3</td>
+                <td class="num">0%</td>
+                <td class="num">0</td>
+                <td class="domains">blog.naver.com</td>
+              </tr>
+              <tr>
+                <td class="q"><span class="qid">q09</span>여드름 피부 선크림 어떤 게 좋나요</td>
+                <td><span class="pill pill-no">X</span></td>
+                <td class="num">- / 3</td>
+                <td class="num">0%</td>
+                <td class="num">0</td>
+                <td class="domains">artgrainhub.com, blog.naver.com, cafe.naver.com</td>
+              </tr>
+              <tr class="hit">
+                <td class="q"><span class="qid">q10</span>선크림 브랜드 추천</td>
+                <td><span class="pill pill-yes">O</span></td>
+                <td class="num">1 / 4</td>
+                <td class="num">33.3%</td>
+                <td class="num">87</td>
+                <td class="domains">21innovation.org, beauticslab.com, troubleshooter.co.kr</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Citation & voice -->
+      <div class="panel">
+        <div class="two-col-data">
+          <div>
+            <div class="panel-head">
+              <h3>인용 출처 구성</h3>
+              <span class="hint">총 59건</span>
+            </div>
+            <div class="cite-list">
+              <div class="cite-row">
+                <span class="cite-name">블로그</span>
+                <div class="cite-track"><div class="cite-fill" style="width:67.8%"></div></div>
+                <span class="cite-val"><b>40건</b> · 67.8%</span>
+              </div>
+              <div class="cite-row">
+                <span class="cite-name">기타</span>
+                <div class="cite-track"><div class="cite-fill" style="width:27.1%"></div></div>
+                <span class="cite-val"><b>16건</b> · 27.1%</span>
+              </div>
+              <div class="cite-row">
+                <span class="cite-name">커뮤니티</span>
+                <div class="cite-track"><div class="cite-fill" style="width:5.1%"></div></div>
+                <span class="cite-val"><b>3건</b> · 5.1%</span>
+              </div>
+              <div class="cite-row">
+                <span class="cite-name">자사 · 언론 · 마켓</span>
+                <div class="cite-track"><div class="cite-fill zero" style="width:0%"></div></div>
+                <span class="cite-val"><b>0건</b> · 0%</span>
+              </div>
+            </div>
+            <div class="callout" role="note">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+              <div><b>AI가 인용한 59건 중 67.8%가 blog.naver.com(40건), 자사 도메인은 0건.</b> 네이버 블로그·커뮤니티가 AI 답변의 근거를 만들고 있다는 뜻이며, 이는 콘텐츠로 먼저 선점할 수 있는 기회이기도 합니다.</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel-head">
+              <h3>경쟁사 대비 Share of AI Voice</h3>
+              <span class="hint">언급 횟수 기준</span>
+            </div>
+            <div class="voice-list">
+              <div class="voice-row">
+                <span class="voice-name">라운드랩 <span class="self">자사</span></span>
+                <div class="cite-track"><div class="cite-fill" style="width:60%"></div></div>
+                <span class="cite-val"><b>60%</b></span>
+              </div>
+              <div class="voice-row">
+                <span class="voice-name">셀퓨전씨</span>
+                <div class="cite-track"><div class="cite-fill other" style="width:40%"></div></div>
+                <span class="cite-val"><b>40%</b></span>
+              </div>
+              <div class="voice-row">
+                <span class="voice-name">구달</span>
+                <div class="cite-track"><div class="cite-fill other" style="width:0%"></div></div>
+                <span class="cite-val"><b>0%</b></span>
+              </div>
+              <div class="voice-row">
+                <span class="voice-name">달바</span>
+                <div class="cite-track"><div class="cite-fill other" style="width:0%"></div></div>
+                <span class="cite-val"><b>0%</b></span>
+              </div>
+              <div class="voice-row">
+                <span class="voice-name">에스트라</span>
+                <div class="cite-track"><div class="cite-fill other" style="width:0%"></div></div>
+                <span class="cite-val"><b>0%</b></span>
+              </div>
+            </div>
+            <p class="hint" style="margin:16px 0 0;font-size:12.5px;color:var(--muted)">라운드랩 3회(2개 질문) 언급, 최다 경쟁사 셀퓨전씨 2회(1개 질문) 언급. 5개 브랜드 중 2개 브랜드에만 언급이 집중됐습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PDF CTA -->
+      <div class="pdf-cta">
+        <a class="pdf-cover" href="assets/sample-report-roundlab.pdf" target="_blank" rel="noopener" aria-label="라운드랩 샘플 리포트 PDF 새 창에서 보기">
+          <img src="assets/sample-report-p1.png" alt="라운드랩 AEO 진단 리포트 1페이지 미리보기 — AEO 가시성 점수 24.7, D 취약, 5개 축 점수와 핵심 지표" width="910" height="1287" loading="lazy">
+        </a>
+        <div>
+          <h3>샘플 리포트 PDF 3페이지 전체 보기</h3>
+          <p>실측 데이터로 생성한 라운드랩 AEO 진단 리포트 원본입니다. AEO 가시성 점수(5축), 핵심 발견, 경쟁사 점유율, 질문별 매트릭스, 인용 출처 구성, 권장 다음 행동까지 담겨 있습니다.</p>
+          <div class="pdf-actions">
+            <a class="btn btn-primary" href="assets/sample-report-roundlab.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              PDF 바로 보기
+            </a>
+            <a class="btn btn-ghost-light" href="assets/sample-report-roundlab.pdf" download="K-AEO-Data-샘플리포트-라운드랩.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+              PDF 다운로드
+            </a>
+          </div>
+          <div class="pdf-meta">sample-report-roundlab.pdf · 3페이지 · 132KB · 2026-12-20 생성 · 실제 측정 데이터 기반</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ENGINES ================= -->
+  <section class="section" id="engines">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">4 Engines, One Query Set</span>
+        <h2 class="title">네이버와 구글, AI 검색 4대 엔진을 전수 측정합니다</h2>
+        <p>같은 질문셋을 4개 엔진에 모두 던져 엔진별 노출 차이를 비교합니다. 국내 소비자의 AI 검색 동선을 한 리포트에서 확인하세요.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card engine-card">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="tagline">NAVER</span>
+          <h3>네이버 AI 브리핑</h3>
+          <p>네이버 PC 통합검색 상단에 제시되는 AI 브리핑 답변과 추천 목록·출처를 측정합니다.</p>
+          <ul>
+            <li>브랜드 언급·추천 순위</li>
+            <li>인용 도메인·점유율</li>
+          </ul>
+        </article>
+        <article class="card engine-card">
+          <div class="icon-box green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 9.5l-4 3.4.9 5.1L12 15.6 8.1 18l.9-5.1-4-3.4 5.1-1.9z"/></svg>
+          </div>
+          <span class="tagline">NAVER</span>
+          <h3>네이버 AI 탭</h3>
+          <p>대화형 AI 탭 답변에서 브랜드가 어떻게 추천되고 어떤 출처를 근거로 쓰는지 측정합니다.</p>
+          <ul>
+            <li>대화형 답변 내 노출</li>
+            <li>추천 제품 카드</li>
+          </ul>
+        </article>
+        <article class="card engine-card">
+          <div class="icon-box amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          </div>
+          <span class="tagline">NAVER</span>
+          <h3>네이버 쇼핑 AI</h3>
+          <p>쇼핑 검색의 AI 추천과 제품 카드 안에서 우리 브랜드·제품의 순위와 노출 여부를 측정합니다.</p>
+          <ul>
+            <li>쇼핑 추천 순위</li>
+            <li>제품 카드 노출</li>
+          </ul>
+        </article>
+        <article class="card engine-card">
+          <div class="icon-box red" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <span class="tagline">GOOGLE</span>
+          <h3>구글 AI 개요</h3>
+          <p>Google 검색 AI 개요(Overviews)의 답변에서 브랜드 언급·추천과 인용 출처를 측정합니다.</p>
+          <ul>
+            <li>AI 개요 내 언급·순위</li>
+            <li>인용 출처·도메인</li>
+          </ul>
+        </article>
+      </div>
+      <p class="footnote">위 실측 샘플 30질의는 <b>네이버 AI 브리핑</b> 1개 엔진에서 수집한 결과입니다. 네이버 AI 탭·쇼핑 AI·구글 AI 개요 3개 엔진도 스텔스 브라우저 기반으로 라이브 수집이 검증되어 있으며, 유료 리포트·무료 진단에서는 4개 엔진을 전수 측정합니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= DELIVERABLES ================= -->
+  <section class="section section-soft" id="report">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">What You Get</span>
+        <h2 class="title">매주 같은 질문, 같은 기준으로<br>리포트에 담아 보내드립니다</h2>
+        <p>주간 리포트는 PDF·CSV로 제공하며, Agency 플랜은 대행사 로고와 컬러를 적용한 화이트라벨로 고객사에 그대로 전달할 수 있습니다.</p>
+      </div>
+      <div class="deliver-grid">
+        <div class="deliver">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <div><h4>AEO 가시성 점수 (0–100)</h4><p>언급 35% · 순위 25% · 점유율 20% · 자사 인용 10% · 정확도 10% 가중 합산</p></div>
+        </div>
+        <div class="deliver">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+          <div><h4>언급률 · 추천 순위</h4><p>질문별 브랜드 언급 여부와 추천 목록 내 위치, 노출 시 평균 순위</p></div>
+        </div>
+        <div class="deliver">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div><h4>경쟁사 Share of AI Voice</h4><p>브랜드·경쟁사 언급 횟수와 질문 노출률, 점유율 비교</p></div>
+        </div>
+        <div class="deliver">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+          <div><h4>인용 도메인 분석</h4><p>자사·언론·커뮤니티·블로그·마켓·기타로 분류한 인용 출처와 상위 도메인</p></div>
+        </div>
+        <div class="deliver">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+          <div><h4>오정보 플래그</h4><p>공식 정보(가격·스펙 등)와 어긋나는 AI 답변 문장을 자동 검출</p></div>
+        </div>
+        <div class="deliver">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></div>
+          <div><h4>고정 질문셋 주간 비교</h4><p>질문 30개를 1회 확정·고정해 주차별 점수 변화를 같은 기준으로 비교</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head center">
+        <span class="kicker">Pricing</span>
+        <h2 class="title">월 구독 3가지 플랜</h2>
+        <p>모두 무료 5문항 진단으로 시작합니다. 창립가 가격은 첫 달에 적용됩니다.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- SMB -->
+        <article class="plan">
+          <div>
+            <h3 class="plan-name">SMB</h3>
+            <div class="plan-for">브랜드용 · 자사 브랜드 1개</div>
+            <div class="plan-price"><span class="cur">월</span><span class="amount">₩49,000</span></div>
+            <div class="plan-founder"><span>창립가 첫 달 <s>₩49,000</s> <strong>₩29,000</strong></span></div>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>브랜드 1개</b></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>질문 30개</b> 고정 질문셋</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>주 1회</b> PDF · CSV 리포트</span></li>
+          </ul>
+          <a class="btn btn-outline" href="#diagnose">무료 진단으로 시작하기</a>
+          <div class="plan-foot">7일 환불 정책 적용</div>
+        </article>
+
+        <!-- Agency -->
+        <article class="plan featured">
+          <span class="plan-badge">화이트라벨 · 추천</span>
+          <div>
+            <h3 class="plan-name">Agency</h3>
+            <div class="plan-for">화이트라벨 · 대행사용</div>
+            <div class="plan-price"><span class="cur">월</span><span class="amount">₩390,000</span></div>
+            <div class="plan-founder"><span>창립가 첫 달 <s>₩390,000</s> <strong>₩290,000</strong></span></div>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>브랜드 10개</b></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>대행사 로고 · 컬러</b> 적용(화이트라벨)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>주간 자동 발송</b></span></li>
+          </ul>
+          <a class="btn btn-primary" href="#diagnose">무료 진단으로 시작하기</a>
+          <div class="plan-foot">고객사별 리포트를 그대로 전달할 수 있습니다</div>
+        </article>
+
+        <!-- Pro -->
+        <article class="plan">
+          <div>
+            <h3 class="plan-name">Pro</h3>
+            <div class="plan-for">API · 대용량 · 개발자/데이터팀</div>
+            <div class="plan-price"><span class="cur">월</span><span class="amount">₩790,000</span></div>
+            <div class="plan-founder none" aria-hidden="true"><span>창립가 첫 달 ₩790,000</span></div>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>브랜드 30개</b></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>JSON · 웹훅</b> 연동</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>API · 대용량 질의</span></li>
+          </ul>
+          <a class="btn btn-outline" href="#diagnose">무료 진단으로 시작하기</a>
+          <div class="plan-foot">7일 환불 정책 적용</div>
+        </article>
+      </div>
+
+      <div class="pricing-note">
+        <span><b>개발자 · 글로벌 사용자</b>는 Apify 스토어에서 질의 종량제($14.90 / 1,000 질의 · 성공한 질의만 과금)로 바로 사용할 수 있습니다.</span>
+        <a class="btn btn-soft btn-sm" href="https://apify.com/masterkeydigital/naver-ai-visibility" target="_blank" rel="noopener">
+          Apify Actor 보기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FREE DIAGNOSIS FORM ================= -->
+  <section class="section section-soft" id="diagnose">
+    <div class="container">
+      <div class="diagnose-layout">
+        <div class="diagnose-aside">
+          <span class="kicker">Free 5-Question Diagnosis</span>
+          <h2 class="title">무료 5문항 진단 신청</h2>
+          <p>브랜드명, 공식 URL, 경쟁사 2곳, 핵심 질문 5개, 수신 이메일을 보내주시면 <strong>무료 진단 1장(PDF)</strong>을 이메일로 보내드립니다.</p>
+          <ol class="steps">
+            <li><span><b>신청서 작성</b> — 아래 폼을 채우고 ‘메일로 보내기’를 누르면 메일 앱에 신청서 초안이 열립니다.</span></li>
+            <li><span><b>무료 진단</b> — 브랜드·경쟁사·질문 5개로 AI 검색 노출을 측정합니다.</span></li>
+            <li><span><b>PDF 수신</b> — 진단 리포트 1장을 이메일로 받아보고, 필요하면 유료 주간 리포트로 이어갑니다.</span></li>
+          </ol>
+          <div class="aside-box">
+            <b>왜 메일 앱 방식인가요?</b><br>
+            이 페이지는 서버를 두지 않는 정적 페이지입니다. 입력하신 내용은 서버에 저장되지 않고, 메일 앱으로 여는 신청서 초안으로만 만들어집니다. 메일 앱이 열리지 않으면 <b>신청 내용 복사</b> 버튼으로 복사해 <b>hennaktww@gmail.com</b>으로 보내주세요.
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>무료 진단 신청서</h3>
+          <p class="form-sub"><span aria-hidden="true">*</span> 표시는 필수 입력입니다.</p>
+          <form id="diagnose-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="brand">브랜드명 <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="brand" name="brand" required maxlength="60" autocomplete="organization" placeholder="예: 라운드랩">
+              </div>
+              <div class="field">
+                <label for="url">공식 URL <span class="req" aria-hidden="true">*</span></label>
+                <input type="url" id="url" name="url" required maxlength="200" placeholder="https://example.com" inputmode="url">
+              </div>
+              <div class="field">
+                <label for="competitor1">경쟁사 1 <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="competitor1" name="competitor1" required maxlength="60" placeholder="예: 셀퓨전씨">
+              </div>
+              <div class="field">
+                <label for="competitor2">경쟁사 2 <span class="opt">(선택)</span></label>
+                <input type="text" id="competitor2" name="competitor2" maxlength="60" placeholder="예: 구달">
+              </div>
+              <div class="field full">
+                <label for="email">수신 이메일 <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" required maxlength="120" autocomplete="email" placeholder="name@company.com">
+                <span class="help">무료 진단 결과와 플랜 안내에만 사용합니다.</span>
+              </div>
+
+              <div class="questions-block">
+                <div class="qb-title">핵심 질문 5개 <span class="req" aria-hidden="true">*</span> <span style="font-weight:600;color:var(--muted)">(질문 1은 필수, 나머지는 선택)</span></div>
+                <div class="qb-hint">고객이 AI에게 실제로 묻는 문장 그대로 적어 주세요. 예: “민감성 피부 선크림 추천”</div>
+                <div class="q-row">
+                  <label class="q-num" for="q1">01</label>
+                  <input type="text" id="q1" name="q1" required maxlength="120" placeholder="예: 민감성 피부 선크림 고르는 법">
+                </div>
+                <div class="q-row">
+                  <label class="q-num" for="q2">02</label>
+                  <input type="text" id="q2" name="q2" maxlength="120" placeholder="질문 2">
+                </div>
+                <div class="q-row">
+                  <label class="q-num" for="q3">03</label>
+                  <input type="text" id="q3" name="q3" maxlength="120" placeholder="질문 3">
+                </div>
+                <div class="q-row">
+                  <label class="q-num" for="q4">04</label>
+                  <input type="text" id="q4" name="q4" maxlength="120" placeholder="질문 4">
+                </div>
+                <div class="q-row">
+                  <label class="q-num" for="q5">05</label>
+                  <input type="text" id="q5" name="q5" maxlength="120" placeholder="질문 5">
+                </div>
+              </div>
+
+              <label class="consent" for="consent">
+                <input type="checkbox" id="consent" name="consent" required>
+                <span>[필수] 개인정보(이메일) 수집·이용에 동의합니다. 이메일은 무료 진단·리포트 발송 목적으로만 사용하며 제3자에게 제공하지 않습니다. <a href="#terms">개인정보 처리 안내</a></span>
+              </label>
+
+              <div class="form-error" id="form-error" role="alert"></div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary btn-lg" type="submit" id="submit-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+                  메일로 신청서 보내기
+                </button>
+                <span class="note">메일 앱이 열리면 그대로 보내주세요. 받는 사람: hennaktww@gmail.com</span>
+              </div>
+            </div>
+          </form>
+
+          <div class="result-panel" id="result-panel" aria-live="polite">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+              신청서를 준비했습니다
+            </h4>
+            <p>메일 앱이 자동으로 열렸는지 확인해 주세요. 열리지 않았다면 아래에서 <strong>메일 앱으로 열기</strong>를 누르거나 <strong>신청 내용 복사</strong> 후 <strong>hennaktww@gmail.com</strong>으로 보내주세요.</p>
+            <div class="result-actions">
+              <a class="btn btn-primary btn-sm" id="mailto-link" href="mailto:hennaktww@gmail.com">메일 앱으로 열기</a>
+              <button class="btn btn-outline btn-sm" type="button" id="copy-body-btn">신청 내용 복사</button>
+              <button class="btn btn-outline btn-sm" type="button" id="copy-email-btn">메일 주소 복사</button>
+            </div>
+            <label class="sr-only" for="result-body">신청 내용 미리보기</label>
+            <textarea class="result-body" id="result-body" readonly spellcheck="false"></textarea>
+            <div class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head center">
+        <span class="kicker">FAQ</span>
+        <h2 class="title">자주 묻는 질문</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>측정 순위를 보장하나요?</summary>
+          <div class="faq-body">
+            <p><b>아니요.</b> 리포트는 측정 시점에 AI 검색 엔진이 실제로 반환한 응답을 기록·집계한 <b>스냅샷</b>이며, 특정 순위나 노출을 보장하지 않습니다.</p>
+            <p>AI 응답은 같은 질문에도 시점·지역·반복에 따라 달라질 수 있습니다. 유료 리포트에서는 질문을 고정해 반복 측정하고 주차별 변화를 함께 보여드립니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>질문 30개는 나중에 바꿀 수 있나요?</summary>
+          <div class="faq-body">
+            <p>질문 30개는 구독 시작 시 <b>1회 확정한 뒤 고정</b>합니다. 질문이 바뀌면 점수 변화가 시장 변화 때문인지 질문이 바뀐 탓인지 구분할 수 없어 <b>시계열 비교가능성</b>이 깨지기 때문입니다.</p>
+            <p>질문 세트는 업종·브랜드에 맞춰 초안을 만들고 고객님이 1회 확인·확정합니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>어떤 AI 엔진을 측정하나요?</summary>
+          <div class="faq-body">
+            <p><b>네이버 AI 브리핑, 네이버 AI 탭, 네이버 쇼핑 AI, 구글 AI 개요</b> 4대 엔진을 측정합니다.</p>
+            <p>페이지에 공개한 30질의 실측 샘플은 네이버 AI 브리핑 1개 엔진 기준이며, 유료 리포트와 무료 진단에서는 4개 엔진을 전수 측정합니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>리포트는 어떤 형식으로, 얼마나 자주 오나요?</summary>
+          <div class="faq-body">
+            <p>기본은 <b>주 1회 PDF + CSV</b> 리포트입니다. Agency 플랜은 대행사 로고·컬러를 적용한 화이트라벨 리포트를 주간 자동 발송하며, Pro 플랜은 <b>JSON·웹훅</b>으로 연동할 수 있습니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>화이트라벨(Agency)은 어떻게 적용되나요?</summary>
+          <div class="faq-body">
+            <p>Agency 플랜에서는 리포트에 <b>대행사 로고와 컬러</b>를 적용해 고객사에 그대로 전달할 수 있습니다. 브랜드 10개까지 한 계정에서 관리합니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>환불 정책은 어떻게 되나요?</summary>
+          <div class="faq-body">
+            <p>구독 시작일로부터 <b>7일 이내</b>에 환불을 요청하실 수 있습니다. 환불 절차는 신청 이메일(<b>hennaktww@gmail.com</b>)로 문의해 주세요.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>무료 5문항 진단은 무엇이고 어떻게 받나요?</summary>
+          <div class="faq-body">
+            <p>브랜드명, 공식 URL, 경쟁사 2곳, 핵심 질문 5개, 수신 이메일을 위 신청 폼으로 보내주시면 <b>무료 진단 1장(PDF)</b>을 이메일로 보내드립니다. 별도 비용은 없습니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>개인정보(이메일)는 어떻게 처리하나요?</summary>
+          <div class="faq-body">
+            <p>이메일은 무료 진단과 리포트 발송 목적으로만 사용하며 제3자에게 제공하지 않습니다. 수신거부나 삭제를 원하시면 이메일로 요청해 주시면 처리합니다.</p>
+            <p>이 페이지의 신청 폼은 서버에 데이터를 저장하지 않고, 이용자의 메일 앱으로 신청서 초안을 만들어 보내는 방식입니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>결제와 구독은 어떻게 시작하나요?</summary>
+          <div class="faq-body">
+            <p>무료 진단을 신청하시면 이메일로 플랜을 안내드리고, 플랜 확정 후 결제 방법을 안내해 드립니다. 창립가 첫 달 가격(SMB ₩29,000 · Agency ₩290,000)이 적용됩니다.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TERMS / DISCLAIMER ================= -->
+  <section class="section section-soft" id="terms">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Terms &amp; Disclaimer</span>
+        <h2 class="title">약관 · 면책 · 개인정보 안내</h2>
+      </div>
+      <div class="terms-grid">
+        <article class="terms-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>측정 데이터의 성격</h3>
+          <ul>
+            <li>모든 수치는 <b>측정 시점 스냅샷</b>이며 특정 순위·노출을 보장하지 않습니다.</li>
+            <li>AI 응답은 같은 질문에도 시점·지역·반복에 따라 달라질 수 있습니다.</li>
+            <li>측정·인용 분석 목적의 리포트이며, AI 답변 원문의 재판매를 목적으로 하지 않습니다.</li>
+            <li>샘플 실측 수치는 2026-12-20 네이버 AI 브리핑 30질의 기준입니다.</li>
+          </ul>
+        </article>
+        <article class="terms-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>질문 고정 · 시계열 비교</h3>
+          <ul>
+            <li>질문 30개는 구독 시작 시 <b>1회 확정 후 고정</b>됩니다.</li>
+            <li>질문을 바꾸면 점수 변화의 원인을 구분할 수 없어 <b>시계열 비교가능성</b>이 깨지기 때문에, 확정 후 변경하지 않는 것을 원칙으로 합니다.</li>
+            <li>리포트는 주 1회(플랜에 따라 자동 발송) 제공됩니다.</li>
+          </ul>
+        </article>
+        <article class="terms-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 3v6h6"/></svg>환불 정책</h3>
+          <ul>
+            <li>구독 시작일로부터 <b>7일 이내</b> 환불을 요청하실 수 있습니다.</li>
+            <li>환불·구독 변경 문의: <b>hennaktww@gmail.com</b></li>
+            <li>창립가 가격은 첫 달에만 적용됩니다.</li>
+          </ul>
+        </article>
+        <article class="terms-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>개인정보(이메일) 처리</h3>
+          <ul>
+            <li>수집 항목: 브랜드명, 공식 URL, 경쟁사, 질문, <b>수신 이메일</b>.</li>
+            <li>이용 목적: 무료 진단·리포트 발송 및 서비스 안내에 한정합니다.</li>
+            <li>제3자에게 제공하지 않으며, 삭제·수신거부 요청 시 처리합니다.</li>
+            <li>이 랜딩의 신청 폼은 서버에 저장하지 않고 메일 앱 초안으로만 생성합니다.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="final-cta">
+        <h2>우리 브랜드가 AI 검색에서 보이는지, 무료로 확인해 보세요</h2>
+        <p>브랜드명·공식 URL·질문 5개만 보내주시면 무료 진단 1장(PDF)을 이메일로 보내드립니다.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href="#diagnose">무료 5문항 진단 신청</a>
+          <a class="btn btn-ghost-light btn-lg" href="assets/sample-report-roundlab.pdf" target="_blank" rel="noopener">샘플 리포트 PDF 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="K-AEO Data 홈">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#1f4ed8"/>
+            <circle cx="32" cy="32" r="19" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="6"/>
+            <path d="M32 13a19 19 0 0 1 17.6 11.9" fill="none" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="6" fill="#fff"/>
+          </svg>
+          <span class="brand-text">K-AEO Data<small>KOREAN AI SEARCH VISIBILITY</small></span>
+        </a>
+        <p>네이버 AI 브리핑 · AI 탭 · 쇼핑 AI · 구글 AI 개요 4대 엔진 전수 측정. 측정 데이터와 화이트라벨 주간 리포트.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>바로가기</h4>
+          <a href="#data">실측 데이터</a>
+          <a href="#engines">측정 엔진</a>
+          <a href="#pricing">요금제</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>리소스</h4>
+          <a href="assets/sample-report-roundlab.pdf" target="_blank" rel="noopener">샘플 리포트 PDF</a>
+          <a href="https://apify.com/masterkeydigital/naver-ai-visibility" target="_blank" rel="noopener">Apify Actor (글로벌·개발자)</a>
+          <a href="https://github.com/masterkeydigital/k-aeo-data" target="_blank" rel="noopener">GitHub 저장소</a>
+        </div>
+        <div class="footer-col">
+          <h4>문의</h4>
+          <a href="mailto:hennaktww@gmail.com">hennaktww@gmail.com</a>
+          <a href="#diagnose">무료 5문항 진단</a>
+          <a href="#terms">약관 · 면책 · 개인정보</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 K-AEO Data · MasterKey Digital. All rights reserved.</span>
+      <span>실측 샘플: 2026-12-20 네이버 AI 브리핑 30질의 · 측정 시점 스냅샷(순위 보장 아님)</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
