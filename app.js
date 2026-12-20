@@ -140,6 +140,7 @@
       '질문 3': data.questions[2] || '(미입력)',
       '질문 4': data.questions[3] || '(미입력)',
       '질문 5': data.questions[4] || '(미입력)',
+      'email': data.email,
       '수신 이메일': data.email,
       '신청 일시': kstNow(),
       '접수 경로': 'K-AEO Data 랜딩(https://masterkeydigital.github.io/k-aeo-data/) 무료 5문항 진단 폼'
