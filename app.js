@@ -6,7 +6,8 @@
 
   var RECIPIENT = 'hennaktww@gmail.com';
   var FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + RECIPIENT;
-  var REQUEST_TIMEOUT_MS = 15000;
+  var REQUEST_TIMEOUT_MS = 110000;
+  var SLOW_HINT_MS = 8000;
 
   var form = document.getElementById('diagnose-form');
   if (!form) return;
@@ -21,6 +22,7 @@
 
   var submitBtn = document.getElementById('submit-btn');
   var submitLabel = document.getElementById('submit-label');
+  var slowHint = document.getElementById('slow-hint');
 
   var successPanel = document.getElementById('success-panel');
   var successEmail = document.getElementById('success-email');
@@ -29,6 +31,7 @@
   var successFeedback = document.getElementById('success-feedback');
 
   var sending = false;
+  var slowHintTimer = null;
 
   function val(id) {
     var el = document.getElementById(id);
@@ -236,6 +239,10 @@
     sending = !!on;
     if (submitBtn) submitBtn.disabled = !!on;
     if (submitLabel) submitLabel.textContent = on ? '접수 중…' : '신청서 접수하기';
+    if (!on) {
+      window.clearTimeout(slowHintTimer);
+      if (slowHint) slowHint.textContent = '';
+    }
   }
 
   function hidePanels() {
@@ -296,6 +303,12 @@
     hidePanels();
 
     setSending(true);
+    window.clearTimeout(slowHintTimer);
+    slowHintTimer = window.setTimeout(function () {
+      if (sending && slowHint) {
+        slowHint.textContent = '접수 서버 응답이 늦어지고 있습니다. 창을 닫지 마시고 잠시만 기다려 주세요.';
+      }
+    }, SLOW_HINT_MS);
     postApplication(buildPayload(data, subject)).then(function () {
       setSending(false);
       showSuccess(data, subject, body);
