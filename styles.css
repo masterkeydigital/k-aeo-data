@@ -1002,6 +1002,14 @@ table.data-table {
   color: var(--muted);
 }
 .pricing-note b { color: var(--ink); }
+.pricing-latpeed-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+}
+.pricing-latpeed-note a { color: var(--blue-700); font-weight: 600; }
 
 @media (max-width: 980px) {
   .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }

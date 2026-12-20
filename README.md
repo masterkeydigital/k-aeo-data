@@ -5,7 +5,11 @@ K-AEO Data(네이버 AI 브리핑 · AI 탭 · 쇼핑 AI · 구글 AI 개요 4�
 
 - 배포: GitHub Pages (`main` 브랜치 루트) → https://masterkeydigital.github.io/k-aeo-data/
 - 구성: `index.html`, `styles.css`, `app.js`, `assets/` (샘플 리포트 PDF·미리보기·아이콘)
-- 무료 5문항 진단 폼: 서버 없이 `mailto:hennaktww@gmail.com` 초안을 만들고, 메일 앱이 열리지
-  않는 환경을 위해 신청 내용 원클릭 복사 폴백을 제공합니다.
+- 무료 5문항 진단 폼: `https://formsubmit.co/ajax/hennaktww@gmail.com`으로 AJAX 원클릭 접수합니다.
+  전송 실패 시 `mailto:hennaktww@gmail.com` 초안과 신청 내용 원클릭 복사 폴백을 제공합니다.
+- 요금제 카드(SMB · Agency · Pro) CTA는 래피드(Latpeed) 월 구독 멤버십 결제 페이지로 직결됩니다.
+  - SMB: https://www.latpeed.com/memberships/6b229f184a69c225d5c8b57b/ddl4m
+  - Agency: https://www.latpeed.com/memberships/6b229f184a69c225d5c8b57b/uYdNk
+  - Pro: https://www.latpeed.com/memberships/6b229f184a69c225d5c8b57b/kOwfx
 - 실측 데이터 출처: 2026-12-20 네이버 AI 브리핑 30질의(라운드랩·달바·에스트라 × 10질문)
   샘플 리포트(`assets/sample-report-roundlab.pdf`) 기준.

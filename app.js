@@ -1,9 +1,12 @@
-/* K-AEO Data landing — free diagnosis form (static, no server)
-   Builds a mailto: draft to RECIPIENT and offers a one-click copy fallback. */
+/* K-AEO Data landing — free 5-question diagnosis form
+   Sends the application through FormSubmit (AJAX, one-click).
+   If the request fails, falls back to the mailto: draft + copy buttons. */
 (function () {
   'use strict';
 
   var RECIPIENT = 'hennaktww@gmail.com';
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + RECIPIENT;
+  var REQUEST_TIMEOUT_MS = 15000;
 
   var form = document.getElementById('diagnose-form');
   if (!form) return;
@@ -15,6 +18,17 @@
   var copyEmailBtn = document.getElementById('copy-email-btn');
   var feedback = document.getElementById('copy-feedback');
   var errorBox = document.getElementById('form-error');
+
+  var submitBtn = document.getElementById('submit-btn');
+  var submitLabel = document.getElementById('submit-label');
+
+  var successPanel = document.getElementById('success-panel');
+  var successEmail = document.getElementById('success-email');
+  var successBody = document.getElementById('success-body');
+  var successCopyBtn = document.getElementById('success-copy-btn');
+  var successFeedback = document.getElementById('success-feedback');
+
+  var sending = false;
 
   function val(id) {
     var el = document.getElementById(id);
@@ -107,10 +121,62 @@
     return lines.join('\n');
   }
 
+  function buildPayload(data, subject) {
+    // FormSubmit special fields: _subject, _template, _captcha, _replyto.
+    return {
+      _subject: subject,
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: data.email,
+      '브랜드명': data.brand,
+      '공식 URL': data.url,
+      '경쟁사 1': data.competitor1,
+      '경쟁사 2': data.competitor2 || '(미입력)',
+      '질문 1': data.questions[0] || '(미입력)',
+      '질문 2': data.questions[1] || '(미입력)',
+      '질문 3': data.questions[2] || '(미입력)',
+      '질문 4': data.questions[3] || '(미입력)',
+      '질문 5': data.questions[4] || '(미입력)',
+      '수신 이메일': data.email,
+      '신청 일시': kstNow(),
+      '접수 경로': 'K-AEO Data 랜딩(https://masterkeydigital.github.io/k-aeo-data/) 무료 5문항 진단 폼'
+    };
+  }
+
   function buildMailto(subject, body) {
     return 'mailto:' + RECIPIENT +
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(body);
+  }
+
+  function postApplication(payload) {
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = controller ? window.setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT_MS) : null;
+
+    function clearTimer() { if (timer) window.clearTimeout(timer); }
+
+    var options = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    };
+    if (controller) options.signal = controller.signal;
+
+    return fetch(FORM_ENDPOINT, options).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (text) {
+      clearTimer();
+      var json = null;
+      try { json = JSON.parse(text); } catch (e) { json = null; }
+      if (!json) throw new Error('Unexpected response from FormSubmit');
+      var ok = json.success === true || json.success === 'true';
+      if (!ok) throw new Error(json.message || 'FormSubmit rejected the application');
+      return json;
+    }).catch(function (err) {
+      clearTimer();
+      throw err;
+    });
   }
 
   function clearErrors() {
@@ -166,21 +232,33 @@
     return ok;
   }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var data = collect();
-    var errors = validate(data);
-    if (errors.length) {
-      showErrors(errors);
-      resultPanel.classList.remove('show');
-      return;
+  function setSending(on) {
+    sending = !!on;
+    if (submitBtn) submitBtn.disabled = !!on;
+    if (submitLabel) submitLabel.textContent = on ? '접수 중…' : '신청서 접수하기';
+  }
+
+  function hidePanels() {
+    resultPanel.classList.remove('show');
+    if (successPanel) successPanel.classList.remove('show');
+  }
+
+  function showSuccess(data, subject, body) {
+    resultPanel.classList.remove('show');
+    if (!successPanel) return;
+    if (successEmail) successEmail.textContent = data.email;
+    if (successBody) {
+      successBody.value = '받는 사람: ' + RECIPIENT + '\n제목: ' + subject + '\n\n' + body;
     }
-    clearErrors();
+    if (successFeedback) successFeedback.textContent = '';
+    successPanel.classList.add('show');
+    if (successPanel.scrollIntoView) {
+      successPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
 
-    var subject = buildSubject(data);
-    var body = buildBody(data);
-    var mailto = buildMailto(subject, body);
-
+  function showMailtoFallback(mailto, subject, body) {
+    if (successPanel) successPanel.classList.remove('show');
     mailtoLink.setAttribute('href', mailto);
     resultBody.value = '받는 사람: ' + RECIPIENT + '\n제목: ' + subject + '\n\n' + body;
     resultPanel.classList.add('show');
@@ -192,6 +270,39 @@
     if (resultPanel.scrollIntoView) {
       resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+
+    var data = collect();
+    var errors = validate(data);
+    if (errors.length) {
+      showErrors(errors);
+      hidePanels();
+      return;
+    }
+    clearErrors();
+    setFeedback('');
+
+    var subject = buildSubject(data);
+    var body = buildBody(data);
+    var mailto = buildMailto(subject, body);
+
+    // Keep the mailto draft ready in case the AJAX request fails.
+    mailtoLink.setAttribute('href', mailto);
+    resultBody.value = '받는 사람: ' + RECIPIENT + '\n제목: ' + subject + '\n\n' + body;
+    hidePanels();
+
+    setSending(true);
+    postApplication(buildPayload(data, subject)).then(function () {
+      setSending(false);
+      showSuccess(data, subject, body);
+    }).catch(function () {
+      setSending(false);
+      showMailtoFallback(mailto, subject, body);
+    });
   });
 
   copyBodyBtn.addEventListener('click', function () {
@@ -207,6 +318,18 @@
       setFeedback(ok ? '메일 주소가 복사되었습니다: ' + RECIPIENT : '복사가 되지 않았으면 주소를 직접 입력해 주세요: ' + RECIPIENT);
     });
   });
+
+  if (successCopyBtn) {
+    successCopyBtn.addEventListener('click', function () {
+      var text = successBody ? successBody.value : '';
+      if (!text) return;
+      copyText(text).then(function (ok) {
+        if (successFeedback) {
+          successFeedback.textContent = ok ? '접수 내용이 복사되었습니다.' : '복사가 되지 않았으면 미리보기 내용을 길게 눌러 직접 복사해 주세요.';
+        }
+      });
+    });
+  }
 
   // Clear the error state as the visitor edits any field.
   form.addEventListener('input', function () {
