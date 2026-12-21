@@ -13,3 +13,4 @@ K-AEO Data(네이버 AI 브리핑 · AI 탭 · 쇼핑 AI · 구글 AI 개요 4�
   - Pro: https://www.latpeed.com/memberships/6b229f184a69c225d5c8b57b/kOwfx
 - 실측 데이터 출처: 2026-12-20 네이버 AI 브리핑 30질의(라운드랩·달바·에스트라 × 10질문)
   샘플 리포트(`assets/sample-report-roundlab.pdf`) 기준.
+- 무료 셀프 진단기(브랜드 AI 검색 노출 준비도 100점 진단): https://masterkeydigital.github.io/masterkey-tools/kr/aeo/ — 결과 화면에서 K-AEO Data 무료 5문항 진단과 Apify Actor로 연결됩니다.
